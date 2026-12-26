@@ -1,8 +1,8 @@
 -- ============================================================================
 --  FinCore - Normalization, proven by execution
 --  File    : queries/normalization_proof.sql
---  Target  : MySQL 8.0.16+ · run AFTER schema/create_tables.sql (DDL v2.1)
---            and data/insert_data.sql (seed v1.1)
+--  Target  : MySQL 8.0.16+ · run AFTER Schema/create_tables.sql (DDL v2.1)
+--            and Schema/insert_data_v1.1_fixed.sql (seed v1.1)
 --  Owner   : Aryan Rao (AU25UG-006)
 --
 --  docs/NORMALIZATION.md proves all nine relations are in BCNF (and argues
@@ -13,8 +13,8 @@
 --  docs/screenshots/ (walked through in docs/NORMALIZATION.md section 9).
 --
 --  HOW TO RUN
---    mysql -u root -p < schema/create_tables.sql
---    mysql -u root -p < data/insert_data.sql
+--    mysql -u root -p < Schema/create_tables.sql
+--    mysql -u root -p < Schema/insert_data_v1.1_fixed.sql
 --    mysql -u root -p < queries/normalization_proof.sql
 --    (or open in MySQL Workbench and execute block by block)
 --

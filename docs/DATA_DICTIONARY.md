@@ -1,6 +1,6 @@
 # FinCore — Data Dictionary
 
-> Column-level reference for [`schema/create_tables.sql`](../schema/create_tables.sql) · MySQL 8.0.16+ · InnoDB · utf8mb4
+> Column-level reference for [`Schema/create_tables.sql`](../Schema/create_tables.sql) · MySQL 8.0.16+ · InnoDB · utf8mb4
 > Design: **Aryan Rao (AU25UG-006)** · Cross-check: **Amruta Nagavi** · Team 3, DBMS Project, Atria University
 
 I wrote this dictionary for two readers: a teammate implementing against the schema who
@@ -328,7 +328,7 @@ in `DATABASE_DESIGN.md` §5).
 | Overdue instalments (business Q7) | `loan_payments.paid_date`, `due_date` | derived, never stored (D6); `idx_payment_due` keeps the scan cheap |
 | Customers holding more than one account | `accounts.customer_id` | pure `GROUP BY … HAVING COUNT(*) > 1` |
 | A manager with ≥ 2 reportees | `employees.manager_id` | the self-referencing FK makes the self-join trivial |
-| Complete transfer pairs | `transactions.transfer_ref` | 2-row transfer model (D2) + `chk_txn_transfer_pairing` |
+| Complete transfer pairs | `transactions.transfer_ref` | 2-row transfer model (D2); the CHECK requires the ref on each row, but writing both rows is up to the caller until `sp_transfer` exists |
 | Payee bank split (business Q8) | `beneficiaries.ifsc_code` | payees may bank anywhere — no FK on the payee account (D3); the `AUSB` IFSC prefix classifies without a join |
 | The five largest transfers (business Q9) | `transactions.transfer_ref` | 2-row transfer model (D2); one `GROUP BY` reassembles each pair, `MIN(CASE …)` pivots the legs into columns |
 | The recovery book (business Q10) | `loan_payments.paid_date`, `loans.status` | collected vs scheduled derived at read time (D6) — no `recovery_pct`/`outstanding_amount` column anywhere |

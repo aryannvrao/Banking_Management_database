@@ -5,7 +5,7 @@ Design cross-checked by Amruta Nagavi
 
 This page is my design write-up for the FinCore banking database: what the nine tables are,
 how they connect, and — more importantly — *why* every choice is the way it is. The SQL is
-the source of truth: [`schema/create_tables.sql`](../schema/create_tables.sql) (MySQL 8, DDL v2.1).
+the source of truth: [`Schema/create_tables.sql`](../Schema/create_tables.sql) (MySQL 8, DDL v2.1).
 A longer report with the full functional-dependency walkthroughs goes with the print
 submission; this page is the readable version of it.
 
@@ -145,7 +145,7 @@ domains, CHECK rules, composite keys, indexes, and each FK's ON DELETE action on
 ![Detailed relational schema](../diagrams/relational_schema_detailed.png)
 
 - Full DDL with every constraint and its reasoning in the comments:
-  [`schema/create_tables.sql`](../schema/create_tables.sql) — 9 tables, 10 foreign keys,
+  [`Schema/create_tables.sql`](../Schema/create_tables.sql) — 9 tables, 10 foreign keys,
   8 CHECK constraints, 7 unique keys, 3 supporting indexes, 2 triggers (v2.1).
 - Column-by-column descriptions + the FK / CHECK / UQ / index / ENUM catalogs:
   [`DATA_DICTIONARY.md`](./DATA_DICTIONARY.md)
@@ -391,4 +391,4 @@ real server. All three are worth owning rather than hiding:
 | [`diagrams/relational_schema.png`](../diagrams/relational_schema.png) | physical schema, all columns and FK arrows |
 | [`diagrams/relational_schema_detailed.png`](../diagrams/relational_schema_detailed.png) | column-level schema: 57 columns, defaults, ENUMs, CHECKs, ON DELETE chips |
 | [`diagrams/architecture_diagram.png`](../diagrams/architecture_diagram.png) | 5-layer system & database architecture (ANSI/SPARC mapping) |
-| [`schema/create_tables.sql`](../schema/create_tables.sql) | the DDL (v2.1) — the single source of truth |
+| [`Schema/create_tables.sql`](../Schema/create_tables.sql) | the DDL (v2.1) — the single source of truth |

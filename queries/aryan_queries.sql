@@ -1,12 +1,12 @@
 -- ============================================================================
 --  FinCore - Aryan's three curated questions (Q8, Q9, Q10)
 --  File    : queries/aryan_queries.sql
---  Target  : MySQL 8.0.16+ · run AFTER schema/create_tables.sql (DDL v2.1)
---            and data/insert_data.sql (seed v1.1)
+--  Target  : MySQL 8.0.16+ · run AFTER Schema/create_tables.sql (DDL v2.1)
+--            and Schema/insert_data_v1.1_fixed.sql (seed v1.1)
 --  Owner   : Aryan Rao (AU25UG-006)
 --
 --  These three close the team's curated set (README section 13.1): Q1-Q7
---  live in the team's queries/query.sql, one owner each, and these are
+--  live in the team's "queries/7 questions.sql", one owner each, and these are
 --  mine. Each follows the house rules the other seven followed - the
 --  question is one plain sentence a banker would use, every join follows
 --  a declared foreign key, anything time-dependent is derived at query
@@ -24,8 +24,8 @@
 --  docs/screenshots/queries/q08_result.png, q09_result.png, q10_result.png.
 --
 --  HOW TO RUN
---    mysql -u root -p < schema/create_tables.sql
---    mysql -u root -p < data/insert_data.sql
+--    mysql -u root -p < Schema/create_tables.sql
+--    mysql -u root -p < Schema/insert_data_v1.1_fixed.sql
 --    mysql -u root -p < queries/aryan_queries.sql
 --    (or open in MySQL Workbench and execute block by block)
 --
@@ -70,7 +70,7 @@ ORDER BY payee_bank;
 -- QUESTION: show the five largest transfers ever moved, with the sending
 --           and receiving accounts. This is the D2 model doing what it
 --           was built for - a transfer is two paired rows sharing a
---           transfer_ref (guaranteed a pair by chk_txn_transfer_pairing),
+--           transfer_ref (chk_txn_transfer_pairing requires the ref on each row),
 --           and this query reassembles the pairs with two conditional
 --           aggregates, the same pivot as the README's every-transfer
 --           demo with a LIMIT bolted on.

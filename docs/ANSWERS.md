@@ -1,6 +1,6 @@
 # The answers — every question, its result on the loaded seed
 
-> **Owner:** Aryan Rao (AU25UG-006) · **DDL:** v2.1 · **Seed:** [`data/insert_data.sql`](../data/insert_data.sql) v1.1 (3,242 rows)
+> **Owner:** Aryan Rao (AU25UG-006) · **DDL:** v2.1 · **Seed:** [`Schema/insert_data_v1.1_fixed.sql`](../Schema/insert_data_v1.1_fixed.sql) v1.1 (3,242 rows)
 
 This file is the answers file. The questions live where they belong — the curated business set in the [README](../README.md#13--the-questions-it-answers)the normalization proof checks in [`queries/normalization_proof.sql`](../queries/normalization_proof.sql) — and every *answer*, with its exact expected result on the loaded seed, lives here. The two parts:
 
@@ -11,8 +11,8 @@ This file is the answers file. The questions live where they belong — the cura
 **How the answers were produced.** Every number below was computed by replaying the seed's deterministic insert formulas against the queries — the same replay that verified all 3,242 rows against every DDL rule (0 violations, [README §14](../README.md#14--how-the-design-was-verified)). The seed contains no `RAND()` and no `CURDATE()`, so a fresh run reproduces every answer exactly. To see any of them live:
 
 ```text
-mysql -u root -p < schema/create_tables.sql     -- the DDL (idempotent — the reset button)
-mysql -u root -p < data/insert_data.sql         -- the seed
+mysql -u root -p < Schema/create_tables.sql     -- the DDL (idempotent — the reset button)
+mysql -u root -p < Schema/insert_data_v1.1_fixed.sql         -- the seed
 mysql -u root -p < queries/aryan_queries.sql         -- Part A's Q8–Q10, executed
 mysql -u root -p < queries/normalization_proof.sql   -- Part C, executed
 mysql -u root -p < queries/bonus_queries.sql         -- Part B, executed
@@ -24,7 +24,7 @@ One convention throughout: a *screenshot slot* is the exact path where that ques
 
 ## Part A. The curated business questions (Q1 to Q10)
 
-These are the team's ten assigned questions, split across the six of us per [README §16](../README.md#16--team-and-contributions). The questions and their owners are listed in [README §13.1](../README.md#131-the-curated-set--who-did-what-and-where-the-screenshots-go); Q1–Q7 live in `queries/query.sql` (that file is the team's, maintained together) and Q8–Q10 are Aryan's, in [`queries/aryan_queries.sql`](../queries/aryan_queries.sql) — each following the same house rules: one plain sentence, joins only along declared foreign keys, everything time-dependent derived (D6), never stored. All ten answers are below.
+These are the team's ten assigned questions, split across the six of us per [README §16](../README.md#16--team-and-contributions). The questions and their owners are listed in [README §13.1](../README.md#131-the-curated-set--who-did-what-and-where-the-screenshots-go); Q1–Q7 live in `"queries/7 questions.sql"` (that file is the team's, maintained together) and Q8–Q10 are Aryan's, in [`queries/aryan_queries.sql`](../queries/aryan_queries.sql) — each following the same house rules: one plain sentence, joins only along declared foreign keys, everything time-dependent derived (D6), never stored. All ten answers are below.
 
 ### Q1. Which customers have multiple accounts?
 GROUPBY,HAVINGCOUNT>1
@@ -224,7 +224,7 @@ This is design decision D3, quantified. `beneficiaries` deliberately carries **n
 | 4 | TR0000000009 | 100 | 125 | 43,319.00 |
 | 5 | TR0000000019 | 10 | 35 | 41,229.00 |
 
-This is the D2 transfer model doing what it was built for: a transfer is two paired rows sharing a `transfer_ref` (`chk_txn_transfer_pairing` guarantees the pairing), and the query reassembles each pair with two conditional aggregates — the `transfer_out` leg supplies `from_account`, the `transfer_in` leg `to_account`, and `MIN` simply picks the single non-NULL value each column holds. It is a pivot by hand, two columns wide. Context to quote: 30 transfers in all, averaging ₹25,160.50, so the top five all sit well above the mean. The `GROUP BY` includes `amount` because it is functionally dependent on the pair — MySQL-legal, and it keeps the query honest under `ONLY_FULL_GROUP_BY`.
+This is the D2 transfer model doing what it was built for: a transfer is two paired rows sharing a `transfer_ref` (`chk_txn_transfer_pairing` makes sure each transfer row carries a reference; it can't check that both rows exist), and the query reassembles each pair with two conditional aggregates — the `transfer_out` leg supplies `from_account`, the `transfer_in` leg `to_account`, and `MIN` simply picks the single non-NULL value each column holds. It is a pivot by hand, two columns wide. Context to quote: 30 transfers in all, averaging ₹25,160.50, so the top five all sit well above the mean. The `GROUP BY` includes `amount` because it is functionally dependent on the pair — MySQL-legal, and it keeps the query honest under `ONLY_FULL_GROUP_BY`.
 
 ### Q10. The recovery book — collected vs scheduled, by loan status
 

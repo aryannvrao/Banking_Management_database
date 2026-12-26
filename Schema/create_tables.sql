@@ -1,6 +1,6 @@
 -- ============================================================================
 --  FinCore - Banking and Transaction Management System
---  File      : schema/create_tables.sql
+--  File      : Schema/create_tables.sql
 --  Target    : MySQL 8.0.16+ (InnoDB engine - required for FOREIGN KEY
 --              support; CHECK constraints are enforced only from 8.0.16)
 --  Team      : Team 3, DBMS Course Project, Atria University
@@ -31,7 +31,7 @@
 --    v1              initial release, cross-checked by Amruta
 --
 --  HOW TO RUN
---    mysql -u root -p < schema/create_tables.sql
+--    mysql -u root -p < Schema/create_tables.sql
 --    (or open in MySQL Workbench and execute the whole script)
 --
 --  DESIGN DECISIONS ENCODED IN THIS FILE (full reasoning in the design report)
@@ -143,8 +143,9 @@ CREATE TABLE accounts (
 --             transfer_ref = 'TR20260901X1'
 --      row 2: account_id = B, txn_type = 'transfer_in',  amount = 5000,
 --             transfer_ref = 'TR20260901X1'
---    Both rows share one transfer_ref, so a transfer is always either fully
---    visible or not visible at all, and per-account history stays intact.
+--    Both rows share one transfer_ref, so the two halves can be matched and
+--    per-account history stays intact. A CHECK sees one row at a time, so it
+--    can't prove both halves exist: insert them in a single transaction.
 -- ============================================================================
 CREATE TABLE transactions (
     txn_id       INT            NOT NULL AUTO_INCREMENT,

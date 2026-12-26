@@ -1,7 +1,7 @@
 -- ============================================================================
 --  FinCore - Seed / Demo Data
---  File    : data/insert_data.sql
---  Target  : MySQL 8.0.16+ · schema/create_tables.sql v2.1
+--  File    : Schema/insert_data_v1.1_fixed.sql
+--  Target  : MySQL 8.0.16+ · Schema/create_tables.sql v2.1
 --  Owner   : Harsita (AU25UG-019)
 --
 --  CHANGELOG
@@ -24,8 +24,8 @@
 --    * Explicit PKs (1..N) keep every reference deterministic and readable.
 --
 --  RUN ORDER (the DDL is the reset button - always re-run it first):
---      mysql -u root -p < schema/create_tables.sql
---      mysql -u root -p < data/insert_data.sql
+--      mysql -u root -p < Schema/create_tables.sql
+--      mysql -u root -p < Schema/insert_data_v1.1_fixed.sql
 -- ============================================================================
 
 USE fincore;

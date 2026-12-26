@@ -1,7 +1,7 @@
 # FinCore — Normalization: From One Broken Table to BCNF
 
 > Companion to [`DATABASE_DESIGN.md`](./DATABASE_DESIGN.md) · verified against
-> [`schema/create_tables.sql`](../schema/create_tables.sql) (DDL v2.1)
+> [`Schema/create_tables.sql`](../Schema/create_tables.sql) (DDL v2.1)
 > · executed as SQL in [`queries/normalization_proof.sql`](../queries/normalization_proof.sql) (§9)
 > **Aryan Rao (AU25UG-006)** · cross-checked by **Amruta Nagavi** · Team 3, DBMS Project, Atria University
 
@@ -254,7 +254,7 @@ engineering decision.
   detail → [`DATA_DICTIONARY.md`](./DATA_DICTIONARY.md); the verification story
   (including the v2 corrections) → design page §7.
 
-**Sync contract:** if `schema/create_tables.sql` ever changes a key, column or
+**Sync contract:** if `Schema/create_tables.sql` ever changes a key, column or
 constraint, this file must be regenerated together with `DATABASE_DESIGN.md` §2/§6,
 `DATA_DICTIONARY.md` and the schema diagrams — the proof and the schema cannot be allowed
 to disagree, even briefly.
@@ -265,8 +265,8 @@ Sections 1–8 prove the normal forms by hand. But this document's own first par
 sets the standard — *a verdict without working shown is just a claim* — and the same
 standard applies to the proof itself. So the proof is also **executed**: eleven plain
 SELECTs, one per claim, run against the database as loaded by
-[`schema/create_tables.sql`](../schema/create_tables.sql) (DDL v2.1) and
-[`data/insert_data.sql`](../data/insert_data.sql) (seed v1.1). The script is
+[`Schema/create_tables.sql`](../Schema/create_tables.sql) (DDL v2.1) and
+[`Schema/insert_data_v1.1_fixed.sql`](../Schema/insert_data_v1.1_fixed.sql) (seed v1.1). The script is
 [`queries/normalization_proof.sql`](../queries/normalization_proof.sql) — every query
 carries its expected result in a comment — and the eleven screenshots below show that
 output. The seed is deterministic (no `RAND()` anywhere), so a fresh run reproduces
@@ -275,8 +275,8 @@ every number exactly.
 How to run it yourself:
 
 ```bash
-mysql -u root -p < schema/create_tables.sql
-mysql -u root -p < data/insert_data.sql
+mysql -u root -p < Schema/create_tables.sql
+mysql -u root -p < Schema/insert_data_v1.1_fixed.sql
 mysql -u root -p < queries/normalization_proof.sql
 ```
 
